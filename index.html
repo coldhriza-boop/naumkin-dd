@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя премия 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #0a0e1a;
+    color: #f5e6b3;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(30, 80, 200, 0.15), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(255, 200, 50, 0.08), transparent 40%);
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* Шапка */
+  header {
+    text-align: center;
+    padding: 30px 15px 40px;
+    border: 3px solid #1e50c8;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #0d1428 0%, #0a0e1a 100%);
+    box-shadow: 0 0 30px rgba(30, 80, 200, 0.25), inset 0 0 20px rgba(255, 200, 50, 0.05);
+    margin-bottom: 40px;
+    position: relative;
+  }
+  header h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #ffd86b;
+    text-shadow: 0 0 15px rgba(255, 200, 50, 0.5), 2px 2px 0 #1e50c8;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  header .subtitle {
+    color: #8fb3ff;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  /* Кубок */
+  .trophy-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 10px;
+    perspective: 600px;
+  }
+  .trophy {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 15px rgba(255, 200, 50, 0.4));
+  }
+  .trophy:hover { transform: scale(1.05) rotate(-3deg); }
+  .trophy.fallen {
+    animation: fall 1.2s cubic-bezier(0.55, 0, 0.85, 0.3) forwards;
+  }
+  @keyframes fall {
+    0%   { transform: rotate(0deg) translateY(0); }
+    30%  { transform: rotate(25deg) translateY(-10px); }
+    60%  { transform: rotate(75deg) translateY(20px); }
+    100% { transform: rotate(95deg) translateY(40px); }
+  }
+
+  /* Категории */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+  .category {
+    border: 2px solid #1e50c8;
+    border-radius: 12px;
+    padding: 20px;
+    background: rgba(13, 20, 40, 0.7);
+    box-shadow: 0 0 20px rgba(30, 80, 200, 0.2);
+  }
+  .category h2 {
+    font-size: 1.6rem;
+    color: #ffd86b;
+    text-align: center;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #1e50c8;
+    text-shadow: 1px 1px 0 #0a0e1a;
+  }
+  .card {
+    background: linear-gradient(135deg, #111a33 0%, #0a0e1a 100%);
+    border: 1px solid #2a6ae0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 200, 50, 0.15);
+    border-color: #ffd86b;
+  }
+  .card .title {
+    font-size: 1.1rem;
+    color: #ffd86b;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .card .number {
+    font-size: 2.2rem;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 200, 50, 0.4);
+    margin: 6px 0;
+  }
+  .card .number span {
+    color: #8fb3ff;
+    font-size: 1rem;
+    font-weight: normal;
+    margin-left: 6px;
+  }
+  .card .joke {
+    font-style: italic;
+    color: #c9d6ff;
+    font-size: 0.95rem;
+  }
+
+  /* Блоки */
+  .block {
+    border: 2px solid #1e50c8;
+    border-radius: 12px;
+    padding: 25px 20px;
+    margin-bottom: 30px;
+    background: rgba(13, 20, 40, 0.7);
+    box-shadow: 0 0 20px rgba(30, 80, 200, 0.2);
+  }
+  .block h2 {
+    font-size: 1.8rem;
+    color: #ffd86b;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 1px 1px 0 #0a0e1a;
+  }
+  .laureate {
+    text-align: center;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #ffd86b;
+    font-weight: bold;
+    letter-spacing: 8px;
+    padding: 20px 0;
+    text-shadow: 0 0 20px rgba(255, 200, 50, 0.6);
+  }
+  .voice-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #ffd86b, #c9961f);
+    color: #0a0e1a;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 200, 50, 0.3);
+    transition: transform 0.2s;
+  }
+  .voice-btn:hover { transform: scale(1.05); }
+  .voice-btn:active { transform: scale(0.97); }
+
+  .goals-list, .music-list {
+    list-style: none;
+    padding: 0;
+  }
+  .goals-list li, .music-list li {
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid #ffd86b;
+    background: rgba(30, 80, 200, 0.1);
+    border-radius: 0 8px 8px 0;
+    color: #e8d9a3;
+  }
+  .music-list li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .music-list .artist { color: #8fb3ff; font-weight: bold; }
+  .music-list .track { color: #f5e6b3; }
+
+  /* Оверлей с улыбкой */
+  .smile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: shake 0.3s infinite;
+  }
+  .smile-overlay.active { display: flex; }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 2px); }
+    50% { transform: translate(3px, -3px); }
+    75% { transform: translate(-2px, -2px); }
+  }
+  .smile-overlay svg {
+    width: min(80vw, 400px);
+    height: min(80vw, 400px);
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #5a6a9a;
+    font-size: 0.85rem;
+    border-top: 1px solid #1e50c8;
+    margin-top: 30px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .block, .category { padding: 16px; }
+    .card .number { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🏆 Моя Премия 2026 🏆</h1>
+    <p class="subtitle">Торжественная (и немного пьяная) церемония награждения</p>
+
+    <div class="trophy-wrap">
+      <svg class="trophy" id="trophy" width="180" height="220" viewBox="0 0 180 220" aria-label="Золотой кубок">
+        <defs>
+          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff2a8"/>
+            <stop offset="40%" stop-color="#ffd86b"/>
+            <stop offset="70%" stop-color="#c9961f"/>
+            <stop offset="100%" stop-color="#8a6410"/>
+          </linearGradient>
+          <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffd86b"/>
+            <stop offset="100%" stop-color="#8a6410"/>
+          </linearGradient>
+        </defs>
+        <!-- Левая ручка -->
+        <path d="M 30 50 Q 5 50 5 85 Q 5 120 35 120" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+        <!-- Правая ручка -->
+        <path d="M 150 50 Q 175 50 175 85 Q 175 120 145 120" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+        <!-- Чаша -->
+        <path d="M 30 30 L 150 30 L 140 110 Q 130 140 90 140 Q 50 140 40 110 Z" fill="url(#gold)" stroke="#8a6410" stroke-width="2"/>
+        <!-- Блик на чаше -->
+        <path d="M 45 45 Q 50 80 55 110" fill="none" stroke="#fff2a8" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+        <!-- Звезда на чаше -->
+        <polygon points="90,55 96,72 114,72 100,83 105,100 90,90 75,100 80,83 66,72 84,72" fill="#fff2a8" stroke="#8a6410" stroke-width="1"/>
+        <!-- Ножка -->
+        <rect x="82" y="140" width="16" height="30" fill="url(#goldDark)" stroke="#8a6410" stroke-width="1.5"/>
+        <!-- Подставка -->
+        <ellipse cx="90" cy="175" rx="45" ry="8" fill="url(#gold)" stroke="#8a6410" stroke-width="1.5"/>
+        <rect x="50" y="175" width="80" height="15" fill="url(#goldDark)" stroke="#8a6410" stroke-width="1.5"/>
+        <ellipse cx="90" cy="190" rx="45" ry="8" fill="url(#gold)" stroke="#8a6410" stroke-width="1.5"/>
+        <!-- Табличка -->
+        <rect x="60" y="195" width="60" height="18" fill="#0a0e1a" stroke="#ffd86b" stroke-width="1"/>
+        <text x="90" y="208" text-anchor="middle" fill="#ffd86b" font-size="10" font-family="Georgia">2026</text>
+      </svg>
+    </div>
+    <p style="color:#8fb3ff; font-size:0.9rem; margin-top:8px;">Нажми на кубок 👆</p>
+  </header>
+
+  <!-- Категории -->
+  <section class="categories">
+    <div class="category">
+      <h2>Категория 1</h2>
+      <div class="card">
+        <div class="title">🎮 Геймер года</div>
+        <div class="number">347<span>часов</span></div>
+        <div class="joke">Прошёл всех боссов, кроме будильника по утрам.</div>
+      </div>
+      <div class="card">
+        <div class="title">💻 Кодер года</div>
+        <div class="number">12 450<span>строк</span></div>
+        <div class="joke">Из них 12 000 — это console.log и молитвы.</div>
+      </div>
+    </div>
+
+    <div class="category">
+      <h2>Категория 2</h2>
+      <div class="card">
+        <div class="title">☕ Кофеман года</div>
+        <div class="number">892<span>чашки</span></div>
+        <div class="joke">Кофе уже не помогает — кофе уже пугается.</div>
+      </div>
+      <div class="card">
+        <div class="title">😴 Сонный года</div>
+        <div class="number">4<span>часа в сутки</span></div>
+        <div class="joke">Рекورد — 7 минут в метро, и то со сносом.</div>
+      </div>
+    </div>
+
+    <div class="category">
+      <h2>Категория 3</h2>
+      <div class="card">
+        <div class="title">🤡 Мемолог года</div>
+        <div class="number">1 543<span>мема</span></div>
+        <div class="joke">Отправил больше, чем сам понял.</div>
+      </div>
+      <div class="card">
+        <div class="title">🦥 Прокрастинатор года</div>
+        <div class="number">365<span>дней</span></div>
+        <div class="joke">Каждый день обещал начать с понедельника.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лауреат года -->
+  <section class="block">
+    <h2>👑 Лауреат года 👑</h2>
+    <div class="laureate" id="laureateName" data-text="И лауреатом две тысячи двадцать шестого года становится... ты! Поздравляю, ты великолепен!">???</div>
+    <div style="text-align:center;">
+      <button class="voice-btn" id="voiceBtn">🔊 Озвучка</button>
+    </div>
+  </section>
+
+  <!-- Цели на 2027 -->
+  <section class="block">
+    <h2>🎯 Цели на 2027</h2>
+    <ul class="goals-list">
+      <li>Выспаться хотя бы раз — и запомнить это</li>
+      <li>Научиться готовить что-то кроме instant-лапши</li>
+      <li>Прочитать 5 книг (начать с первой страницы)</li>
+      <li>Перестать говорить «я начну с понедельника»</li>
+      <li>Накопить на мечту, а не на ерунду</li>
+    </ul>
+  </section>
+
+  <!-- Музыка 2026 -->
+  <section class="block">
+    <h2>🎵 Музыка 2026</h2>
+    <ul class="music-list">
+      <li><span class="artist">Любимый трек:</span> <span class="track">«Нервы» — Глупая</span></li>
+      <li><span class="artist">Гимн года:</span> <span class="track">Макс Корж — Горы по колено</span></li>
+      <li><span class="artist">Для кода:</span> <span class="track">Lo-fi beats to procrastinate to</span></li>
+      <li><span class="artist">Для дороги:</span> <span class="track">Мукка — Таю на солнце</span></li>
+      <li><span class="artist">Для ночи:</span> <span class="track">The Weeknd — Blinding Lights</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    © Моя премия 2026 · Все совпадения с реальными достижениями случайны и приятны
+  </footer>
+</div>
+
+<!-- Оверлей со смешной улыбкой -->
+<div class="smile-overlay" id="smileOverlay">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" fill="#ffd86b" stroke="#8a6410" stroke-width="4"/>
+    <!-- Глаза-щелочки (смешные) -->
+    <path d="M 50 75 Q 65 60 80 75" stroke="#0a0e1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M 120 75 Q 135 60 150 75" stroke="#0a0e1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- Огромная улыбка с зубами -->
+    <path d="M 40 110 Q 100 180 160 110 Q 150 150 100 155 Q 50 150 40 110 Z" fill="#0a0e1a" stroke="#0a0e1a" stroke-width="3"/>
+    <!-- Зубы -->
+    <rect x="55" y="115" width="14" height="18" fill="#fff2a8" rx="2"/>
+    <rect x="73" y="118" width="14" height="22" fill="#fff2a8" rx="2"/>
+    <rect x="91" y="120" width="14" height="24" fill="#fff2a8" rx="2"/>
+    <rect x="109" y="118" width="14" height="22" fill="#fff2a8" rx="2"/>
+    <rect x="127" y="115" width="14" height="18" fill="#fff2a8" rx="2"/>
+    <!-- Язычок -->
+    <ellipse cx="100" cy="145" rx="18" ry="8" fill="#ff6b8a"/>
+    <!-- Румянец -->
+    <circle cx="45" cy="105" r="10" fill="#ff6b8a" opacity="0.5"/>
+    <circle cx="155" cy="105" r="10" fill="#ff6b8a" opacity="0.5"/>
+  </svg>
+</div>
+
+<script>
+(function(){
+  const trophy = document.getElementById('trophy');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const laureateName = document.getElementById('laureateName');
+  const overlay = document.getElementById('smileOverlay');
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch(e) { audioCtx = null; }
+    }
+    return audioCtx;
+  }
+
+  // Звук пука через Web Audio API
+  function playFartSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const duration = 0.9;
+
+    // Низкочастотный "булькающий" осциллятор
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(90, now);
+    osc.frequency.exponentialRampToValueAtTime(55, now + duration);
+
+    // Модуляция частоты для булькания
+    const lfo = ctx.createOscillator();
+    lfo.type = 'square';
+    lfo.frequency.value = 18;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 30;
+    lfo.connect(lfoGain).connect(osc.frequency);
+
+    // Шум для "воздуха"
+    const bufferSize = ctx.sampleRate * duration;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.6;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    // Фильтр низких частот
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(400, now);
+    filter.frequency.exponentialRampToValueAtTime(150, now + duration);
+    filter.Q.value = 8;
+
+    // Огибающая громкости
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.6, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.value = 0.25;
+
+    osc.connect(gain).connect(ctx.destination);
+    noise.connect(filter).connect(noiseGain).connect(gain);
+
+    osc.start(now);
+    noise.start(now);
+    osc.stop(now + duration);
+    noise.stop(now + duration);
+  }
+
+  // Писклявая озвучка через speechSynthesis
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('Озвучка недоступна в этом браузере 😔');
+      return;
+    }
+    // Отменяем предыдущее, если есть
+    window.speechSynthesis.cancel();
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ru-RU';
+    utter.pitch = 2;   // писклявый голос
+    utter.rate = 1.1;
+    utter.volume = 1;
+
+    // Пытаемся найти русский голос
+    const voices = window.speechSynthesis.getVoices();
+    const ruVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+    if (ruVoice) utter.voice = ruVoice;
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Основная последовательность: улыбка (5 сек) + звук пука -> озвучка
+  function runShow(dataText) {
+    // Показываем улыбку
+    overlay.classList.add('active');
+    playFartSound();
+
+    // Через 5 секунд убираем улыбку и озвучиваем
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      speakText(dataText);
+    }, 5000);
+  }
+
+  // Клик по кубку
+  trophy.addEventListener('click', () => {
+    if (trophy.classList.contains('fallen')) {
+      // Сброс, если уже упал
+      trophy.classList.remove('fallen');
+      void trophy.offsetWidth;
+    }
+    trophy.classList.add('fallen');
+    runShow('Кубок упал! Но ты всё равно победитель!');
+  });
+
+  // Клик по кнопке озвучки
+  voiceBtn.addEventListener('click', () => {
+    const text = laureateName.getAttribute('data-text');
+    runShow(text);
+  });
+
+  // Предзагрузка голосов (в некоторых браузерах асинхронно)
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {};
+  }
+})();
+</script>
+</body>
+</html>
